@@ -1,7 +1,9 @@
-架构示意图
+##架构示意图
 ![](https://raw.githubusercontent.com/zealot2002/elfEngine/5039f72a9342ef40a7e42f8ebc1c09a631a0d39c/core/src/main/java/com/screen/elf-page.png)
 
-架构简要说明
+##架构简要说明
+
+
 1，ElfEngine是产品线无关的，作为底层引擎库被app依赖，它接收app提供的一系列TemplateRender和elfPageData来渲染页面。
 默认提供了数据统计数据（格式：pageCode_sectionId_itemId_widgetId），
 并暴露相关api满足上层各种业务场景。
