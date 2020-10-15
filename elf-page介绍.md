@@ -51,16 +51,20 @@ ImageLoader（app根据情况设置缓存、持久化大小）；
 
 6.1，页面热更新。
 使用elf-page承载的页面，可以热更新。
+
 6.2，页面流热更新。
 通过elf-page点击事件，可以跳入新增页面（页面流），达到免发版新增功能的目的。
+
 6.3，代码更稳定。
 由于elf-page采用统一的绘制流程，page render和template render在经过反复淬炼之后，变得更加优化、稳定。
 使用elf-page开发页面，需要书写的代码很少，降低了引入bug的概率。
+
 6.4，包体积更小。
 elf-page基于page render和template render来绘制页面，
 在不增加新render的情况时，新增页面不会增加包大小。
 对于一款app来说，其elf-page的覆盖率越高，包体积就越小。
 如果elf-page的覆盖率50%，那么包体积有望是原包体积的一半。
+
 6.5，开发效率提升
 如果page render和template render已经存在
 新增加一个本地页面的成本，降低为新增加一个ElfPageAdapter；
