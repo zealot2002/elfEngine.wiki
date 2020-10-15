@@ -1,21 +1,29 @@
-### 架构示意图
-![](https://raw.githubusercontent.com/zealot2002/elfEngine/5039f72a9342ef40a7e42f8ebc1c09a631a0d39c/core/src/main/java/com/screen/elf-page.png)
+### 1定位
 
-### 原理
+1.1，精灵页算一种热更新框架，它提供了部分热更新的能力，是对业内主流热更新方案的补充；
 
-    在精灵页眼中，一个app的页面总是由以下成分组成：page->section->item->widget；
+1.2，对于android来说，elfpage直接可以随时替换meta-data，非elfpage仍采用Thinker等框架来热更；
+
+1.3，对于ios端来说，它是我们目前唯一可选的热更方式。
+
+### 2原理
+
+在精灵页眼中，一个app的页面总是由以下成分组成：page->section->item->widget；
 如果能将这个page数据在后台配置，在app运行时延迟获取，就可达到热更新的目的。
 
-### 架构简要说明
+### 3架构示意图
+![](https://raw.githubusercontent.com/zealot2002/elfEngine/5039f72a9342ef40a7e42f8ebc1c09a631a0d39c/core/src/main/java/com/screen/elf-page.png) 
+
+### 4架构简要说明
 
 
-1，ElfEngine是产品线无关的，作为底层引擎库被app依赖，它接收app提供的一系列TemplateRender和elfPageData来渲染页面。
+4.1，ElfEngine是产品线无关的，作为底层引擎库被app依赖，它接收app提供的一系列TemplateRender和elfPageData来渲染页面。
 默认提供了数据统计数据（格式：pageCode_sectionId_itemId_widgetId），
 并暴露相关api满足上层各种业务场景。
 
-2，ElfTemplate是产品线相关的，作为app里的一个module，每一款app都可以定制一套template（布局），并实现templateRender（实现ElfEngine里的接口），在app启动时候，注册到ElfEngine中去。并且可以定制化WidgetRender来特别处理widget的渲染、解析和路由，这些都可以根据产品线的特点私有定制。
+4.2，ElfTemplate是产品线相关的，作为app里的一个module，每一款app都可以定制一套template（布局），并实现templateRender（实现ElfEngine里的接口），在app启动时候，注册到ElfEngine中去。并且可以定制化WidgetRender来特别处理widget的渲染、解析和路由，这些都可以根据产品线的特点私有定制。
 
-3，app使用elfEngine。在app初始化时初始化ElfProxy，将app的所有定制化模板（templateRender）注入到ElfProxy的Hook对象中去；窗体A如果想要使用elf引擎来绘制，就实现一个ElfPageAdapter，递交给ElfProxy，ElfProxy接收adapter中的数据，并且根据Hook中注入的templateRender来渲染页面，最后把生成的Fragment返回给app窗体。
+4.3，app使用elfEngine。在app初始化时初始化ElfProxy，将app的所有定制化模板（templateRender）注入到ElfProxy的Hook对象中去；窗体A如果想要使用elf引擎来绘制，就实现一个ElfPageAdapter，递交给ElfProxy，ElfProxy接收adapter中的数据，并且根据Hook中注入的templateRender来渲染页面，最后把生成的Fragment返回给app窗体。
 这里的ElfPageAdapter的实现有3种方式：
 
 
@@ -27,7 +35,7 @@
 
 访问Elf接口（云端支持可视化配置），得到elf数据；
 
-### 协议
+### 5.精灵协议
 
 5.1，一个Elf页由若干Section组成；
 一个Section由若干Item组成；
