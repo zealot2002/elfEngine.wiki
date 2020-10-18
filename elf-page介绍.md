@@ -12,7 +12,7 @@
 如果能将这个page数据在后台配置，在app运行时延迟获取，就可达到热更新的目的。
 
 ### 3架构示意图
-<img src="http://static.runoob.com/images/runoob-logo.png" width="50%">
+<img src="https://github.com/zealot2002/elfEngine/blob/master/图片1.png" width="50%">
 
 ### 4架构简要说明
 
